@@ -1,0 +1,27 @@
+// URL base de la API. Se define en .env.development (local) o en Netlify (producción).
+export const API_BASE_URL =
+    import.meta.env.VITE_API_URL || 'https://kooton-calli.duckdns.org/api/v1';
+
+export const PRODUCTS_ENDPOINT = `${API_BASE_URL}/products`;
+export const INVENTORY_ENDPOINT = `${API_BASE_URL}/inventories`;
+
+/**
+ * Devuelve una URL de imagen válida para el navegador.
+ * - "https://..." se deja igual.
+ * - "/img/..." se deja igual.
+ * - "nombre.png" o "img/products-images/nombre.png" se resuelve a /img/products-images/nombre.png.
+ * Se codifican acentos y espacios en el nombre del archivo.
+ */
+export function resolveImageUrl(imgUrl) {
+    const fallback = '/img/products-images/default-product.png';
+    if (!imgUrl || typeof imgUrl !== 'string' || !imgUrl.trim()) return fallback;
+
+    let url = imgUrl.trim().replace(/\\/g, '/');
+    if (/^(https?:)?\/\//i.test(url) || url.startsWith('data:')) return url;
+
+    if (!url.startsWith('/')) {
+        url = url.startsWith('img/') ? `/${url}` : `/img/products-images/${url}`;
+    }
+    // Evita codificar dos veces si ya viene codificada
+    return encodeURI(decodeURI(url));
+}

@@ -1,3 +1,5 @@
+import { PRODUCTS_ENDPOINT, INVENTORY_ENDPOINT, resolveImageUrl } from './config.js';
+
 export default class ItemsController {
     constructor() {
         this.items = [];
@@ -13,7 +15,7 @@ export default class ItemsController {
             price: formattedPrice, // Formatted price
             // This 'priceRaw' is needed for product.js
             priceRaw: Number(price), 
-            imgUrl: imgUrl,
+            imgUrl: resolveImageUrl(imgUrl),
             description: description,
             category: category,
             subcategory: subcategory
@@ -29,9 +31,7 @@ export default class ItemsController {
      * Fetches from BOTH endpoints and combines the data.
      */
     async loadInitialItems() {
-        const PRODUCTS_ENDPOINT = 'https://kooton-calli.duckdns.org/api/v1/products';
-        const INVENTORY_ENDPOINT = 'https://kooton-calli.duckdns.org/api/v1/inventories';
-
+        
         try {
             // 1. Fetch both data sources
             const [productResponse, inventoryResponse] = await Promise.all([

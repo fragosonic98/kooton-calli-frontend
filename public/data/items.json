@@ -1,218 +1,317 @@
 [
-    {
-        "id": 1,
-        "name": "Suéter tejido 'Volcán Azul'",
-        "price": 390.00,
-        "img": "blue-sweeter-man.png",
-        "description": "Obra: 'Corazón de Montaña' del artista textil Xantico. La leyenda dice que Xantico teje solo durante los crepúsculos de invierno, usando hilos teñidos con el azul de las sombras de la montaña. Cada suéter captura el espíritu silencioso y el fuego latente de un volcán dormido.",
-        "category": "Hombre",
-        "subcategory": "Suéteres"
-    },
-    {
-        "id": 2,
-        "name": "Falda 'Olas de Coral'",
-        "price": 420.00,
-        "img": "flowers-ocean-pattern-skirt.png",
-        "description": "Obra: 'El Jardín Sumergido' de la pintora Ixchel Marina. Cuentan que Ixchel soñó que buceaba en un mar de manta, donde las flores eran de coral y las olas cantaban. Al despertar, pintó su sueño en esta falda, una pieza que te permite caminar con el vaivén del océano.",
-        "category": "Mujer",
-        "subcategory": "Faldas"
-    },
-    {
-        "id": 3,
-        "name": "Suéter 'Tierra de Grana'",
-        "price": 390.00,
-        "img": "granite-sweeter-green-man.png",
-        "description": "Obra: 'Lluvia Seca' del colectivo Tlal-oc. Su arte busca representar sensaciones imposibles. Esta pieza captura el 'petricor', el aroma a tierra mojada. El verde es la tierra seca y los patrones en rojo y azul son las primeras gotas de lluvia que despiertan su aroma.",
-        "category": "Hombre",
-        "subcategory": "Suéteres"
-    },
-    {
-        "id": 4,
-        "name": "Sudadera 'Metamorfosis'",
-        "price": 390.00,
-        "img": "hoodie-flowe-white.png",
-        "description": "Obra: 'El Último Pétalo' de la ilustradora Anahí. La historia detrás de la pieza es la de una flor que, en lugar de marchitar, libera su esencia en forma de mariposas y aves. Es una prenda que habla sobre la transformación y la belleza de dejar ir para renacer.",
-        "category": "Mujer",
-        "subcategory": "Sudaderas"
-    },
-    {
-        "id": 5,
-        "name": "Playera 'Estela de Piedra'",
-        "price": 280.00,
-        "img": "sculpture-t-shirt.png",
-        "description": "Obra: 'Glifo Urbano' del artista conocido como 'El Cantero'. Se dice que El Cantero no usa lienzo, sino los muros de la ciudad. Este diseño es la huella de una de sus estelas modernas, una fusión de la iconografía prehispánica con el pulso del concreto.",
-        "category": "Hombre",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 6,
-        "name": "Playera 'Río Apanohuacalhuia'",
-        "price": 280.00,
-        "img": "mictlan-T-shirt.png",
-        "description": "Obra: 'El Cruce' de la artista visual Nicté. Su trabajo explora los mitos del inframundo. Esta playera no representa la muerte, sino el viaje sereno del alma a través del río Apanohuacalhuia. Es una pieza que invita a la introspección y a la calma.",
-        "category": "Hombre",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 7,
-        "name": "Pants 'Roca Volcánica'",
-        "price": 490.00,
-        "img": "pattern-grey-pants.png",
-        "description": "Obra: 'Piel de Xitle' del diseñador Ecatl. Ecatl se inspiró en la textura del pedregal formado por el volcán Xitle. Usar estos pants es como llevar la energía primigenia de la tierra, una pieza que equilibra la comodidad del movimiento con la solidez de la roca.",
-        "category": "Hombre",
-        "subcategory": "Pantalones"
-    },
-    {
-        "id": 8,
-        "name": "Falda tableada 'Fiesta de Colores'",
-        "price": 420.00,
-        "img": "pettern-skirt.png",
-        "description": "Obra: 'Remolino' de las artesanas 'Las Coloradas'. Ellas deconstruyen elementos folclóricos para crear algo nuevo. Aquí, el paliacate se libera de su forma cuadrada para convertirse en un torbellino de color en cada pliegue de la falda. Es la alegría de la fiesta hecha prenda.",
-        "category": "Mujer",
-        "subcategory": "Faldas"
-    },
-    {
-        "id": 9,
-        "name": "Pantalón 'Telar de Sueños'",
-        "price": 490.00,
-        "img": "pantalon-floreado.png",
-        "description": "Obra: 'Lo que Hila la Abuela' de la artista Citlalli. Citlalli digitaliza los patrones de los telares de su abuela, creando estampados que cuentan historias de su linaje. Este pantalón es un homenaje a la memoria y a la sabiduría tejida a través de generaciones.",
-        "category": "Mujer",
-        "subcategory": "Pantalones"
-    },
-    {
-        "id": 10,
-        "name": "Blusa 'Corazón de Talavera'",
-        "price": 280.00,
-        "img": "talavera-blouse.png",
-        "description": "Obra: 'El Suspiro del Alfarero' de un artesano anónimo de Puebla. La leyenda cuenta que el primer maestro de la talavera suspiró sobre una pieza de barro, y de su aliento floreció este patrón. La blusa lleva la delicadeza y el alma de esa primera creación.",
-        "category": "Mujer",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 11,
-        "name": "Chamarra 'Guerrero Águila'",
-        "price": 750.00,
-        "img": "eagle-warrior-jacket.png",
-        "description": "Obra: 'Insignia Solar' del bordador Ocelotl. Se dice que Ocelotl solo borda bajo el sol del mediodía para que cada puntada capture un rayo de luz. Esta chamarra no es una prenda, es un emblema de valor, inspirado en el uniforme ceremonial de los guerreros águila.",
-        "category": "Hombre",
-        "subcategory": "Chamarras"
-    },
-    {
-        "id": 12,
-        "name": "Vestido 'Sol de Mediodía'",
-        "price": 580.00,
-        "img": "midday-sun-dress.png",
-        "description": "Obra: 'Cenit' de la diseñadora Izel. Izel creó este estampado para capturar el instante exacto en que el sol está en su punto más alto, un momento de plenitud y energía pura. Este vestido irradia calidez y está hecho para los días en que te sientes en el centro de tu propio universo.",
-        "category": "Mujer",
-        "subcategory": "Vestidos"
-    },
-    {
-        "id": 13,
-        "name": "Playera 'Serpiente Emplumada'",
-        "price": 290.00,
-        "img": "quetzalcoatl-t-shirt.png",
-        "description": "Obra: 'El Viento y la Raíz' del artista gráfico Ehecatl. En su visión, Quetzalcóatl no es solo un dios, sino el equilibrio entre el cielo y la tierra. El diseño minimalista de esta playera representa esa dualidad, una línea que une lo espiritual y lo terrenal.",
-        "category": "Hombre",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 14,
-        "name": "Sudadera 'Códice Negro'",
-        "price": 550.00,
-        "img": "codex-hoodie.png",
-        "description": "Obra: 'Fragmentos de la Noche Triste' del historiador y artista 'El Tlacuilo'. El Tlacuilo rescata glifos de códices perdidos y les da un nuevo significado. Esta sudadera es un rompecabezas de símbolos que narran una historia de resistencia y memoria.",
-        "category": "Hombre",
-        "subcategory": "Sudaderas"
-    },
-    {
-        "id": 15,
-        "name": "Blusa campesina 'Viento de la Malintzi'",
-        "price": 320.00,
-        "img": "malintzi-blouse.png",
-        "description": "Obra: 'Flores de Altura' de la bordadora Metzli. Metzli vive en las faldas de La Malinche y borda únicamente las flores que crecen a más de 3,000 metros de altura. Esta blusa lleva la pureza y la resiliencia de la flora alpina, un soplo de aire fresco y libertad.",
-        "category": "Mujer",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 16,
-        "name": "Pants 'Obsidiana Pulida'",
-        "price": 490.00,
-        "img": "obsidian-pants-woman.png",
-        "description": "Obra: 'Espejo Humeante' de la diseñadora Itzmin. Inspirada en el espejo de Tezcatlipoca, Itzmin creó una tela que captura la luz de forma sutil, como la obsidiana pulida. Estos pants son un amuleto de protección y elegancia, para ver y ser visto con claridad.",
-        "category": "Mujer",
-        "subcategory": "Pantalones"
-    },
-    {
-        "id": 17,
-        "name": "Camisa de manta 'Hombre de Maíz'",
-        "price": 410.00,
-        "img": "corn-man-shirt.png",
-        "description": "Obra: 'La Ofrenda' del artesano Centeotl. La leyenda popol vuh cuenta que los humanos fueron hechos de maíz. Esta camisa, con sus discretos bordados de mazorcas, es un tributo a ese origen. Es una pieza humilde y poderosa que nos recuerda de qué estamos hechos.",
-        "category": "Hombre",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 18,
-        "name": "Camisa 'Ojo de Jaguar'",
-        "price": 250.00,
-        "img": "jaguar-eye-shirt.png",
-        "description": "Obra: 'El Vigía de la Selva' del colectivo Balam. Su arte se enfoca en la mirada de los animales de poder. Este ojo de jaguar no es una simple imagen, es un símbolo de intuición y de la capacidad de ver en la oscuridad. Un accesorio para agudizar tus sentidos.",
-        "category": "Unisex",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 19,
-        "name": "Falda Larga 'Jardín de Oaxaca'",
-        "price": 520.00,
-        "img": "oaxaca-garden-skirt.png",
-        "description": "Obra: 'El Edén Zapoteco' de la muralista Yatziri. Yatziri pintó un mural celebrando la flora y fauna de Monte Albán, y este es un fragmento de esa obra. Llevar esta falda es como envolverse en un pedazo de ese paraíso, una explosión de vida y color.",
-        "category": "Mujer",
-        "subcategory": "Faldas"
-    },
-    {
-        "id": 20,
-        "name": "Shorts de lino 'Arena de Tulum'",
-        "price": 380.00,
-        "img": "tulum-sand-shorts.png",
-        "description": "Obra: 'Polvo de Sacbé' del diseñador Itzamná. Un 'sacbé' era un camino blanco maya. Itzamná creó estos shorts con un lino cuyo color y textura recuerdan la arena de esos caminos ancestrales. Son una invitación a caminar con la ligereza y la historia del mundo maya.",
-        "category": "Hombre",
-        "subcategory": "Pantalones"
-    },
-    {
-        "id": 21,
-        "name": "Top 'Geometría Wirikuta'",
-        "price": 260.00,
-        "img": "wirikuta-top.png",
-        "description": "Obra: 'El Ojo de Dios' del artista wixárika Kauyumari. Este diseño no es un simple patrón, es un mándala de protección y una ventana al mundo espiritual. Cada línea y color tienen un significado sagrado, convirtiendo este top en una pieza de arte visionario.",
-        "category": "Mujer",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 22,
-        "name": "Tote blouse 'Mercado de Tlatelolco'",
-        "price": 350.00,
-        "img": "market-tote-blouse.png",
-        "description": "Obra: 'El Trueque' del ilustrador 'Pochteca'. El artista, fascinado por los antiguos comerciantes, dibujó esta escena imaginando el bullicio y la abundancia del mercado de Tlatelolco. Esta bolsa es un homenaje a ese intercambio de tesoros, cultura y sabores.",
-        "category": "Unisex",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 23,
-        "name": "Playera 'Calendario Solar'",
-        "price": 290.00,
-        "img": "sun-calendar-tshirt.png",
-        "description": "Obra: 'El Quinto Sol' del astrónomo y artista Kin. Kin no ve la Piedra del Sol como un objeto del pasado, sino como un mapa del tiempo. Su diseño minimalista resalta los anillos del movimiento cósmico. Es una playera que te recuerda que eres parte de un universo en constante ciclo.",
-        "category": "Hombre",
-        "subcategory": "Camisas"
-    },
-    {
-        "id": 24,
-        "name": "Vestido 'Noche de Cempasúchil'",
-        "price": 610.00,
-        "img": "cempasuchil-dress.png",
-        "description": "Obra: 'El Hilo de Luz' de la bordadora Alma. La leyenda familiar de Alma dice que sus antepasados bordaban caminos de cempasúchil para guiar a las almas. Este vestido es la encarnación de esa tradición, una prenda elegante que celebra la memoria y el amor que nunca muere.",
-        "category": "Mujer",
-        "subcategory": "Vestidos"
-    }
+  {
+    "id": 1,
+    "name": "Luna Manantial",
+    "price": 390,
+    "img": "Luna-Manantial.png",
+    "description": "Suéter para hombre con un gran diseño original, en color azul marino.",
+    "category": "Hombre",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 2,
+    "name": "Arena Clara",
+    "price": 390,
+    "img": "Arena-Clara.png",
+    "description": "El toque de estilo que necesitas. Una sudadera jaspeada con capuchón y detalles en las mangas y pecho que evocan los diseños prehispánicos con un aire contemporáneo.",
+    "category": "Hombre",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 3,
+    "name": "Herencia Maya",
+    "price": 390,
+    "img": "Herencia-Maya.png",
+    "description": "Un patrón que evoca los antiguos códices. Este cálido suéter de cuello redondo tiene un tejido grueso y patrones de rombos y figuras que celebran el arte textil prehispánico.",
+    "category": "Hombre",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 4,
+    "name": "Laberinto de Tula",
+    "price": 390,
+    "img": "Laberinto-de-Tula.png",
+    "description": "Suéter jaspeado con un patrón de espirales y rombos que rinde homenaje a la iconografía tolteca y maya. Tejido suave y un estilo que destaca por su historia.",
+    "category": "Hombre",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 5,
+    "name": "Litoral Amanecer",
+    "price": 390,
+    "img": "Litoral-Amanecer.png",
+    "description": "Una prenda distintiva. Esta camisa de manga larga combina un estampado complejo que recuerda a los textiles del sur con una elegante pechera bordada y cuello tipo mao. Estilo formal y culturalmente rico.",
+    "category": "Hombre",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 6,
+    "name": "Noche de Tinta",
+    "price": 490,
+    "img": "Noche-de-Tinta.png",
+    "description": "Jogger de tejido suave con un diseño paisley y botamanga ajustada. Lleva contigo la riqueza de los patrones de los rebozos con esta prenda contemporánea.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 7,
+    "name": "Sol de Mezcal",
+    "price": 490,
+    "img": "Sol-de-Mezcal.png",
+    "description": "Un diseño que ilumina. Este pantalón skinny presenta un estampado paisley detallado y colorido sobre una base clara. Ideal para un look que irradia alegría.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 8,
+    "name": "Mazatlán",
+    "price": 490,
+    "img": "Mazatlán.png",
+    "description": "Lleva un lienzo de color. Un pantalón de corte holgado con un impactante estampado cachemir en tonos azules y ocres.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 9,
+    "name": "Jaguar Valiente",
+    "price": 490,
+    "img": "Jaguar-Valiente.png",
+    "description": "Pantalón jogger de corte relajado con un estampado paisley en tonos café y beige. El diseño evoca las formas espirales de la iconografía prehispánica.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 10,
+    "name": "Arena Ancestral",
+    "price": 490,
+    "img": "Arena-Ancestral.png",
+    "description": "Libertad en cada paso. Pantalón de corte suelto y cintura elástica con un estampado de patrones difusos en tonos arena y piedra.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 11,
+    "name": "Verde Selva",
+    "price": 360,
+    "img": "Verde-Selva.png",
+    "description": "Short verde oliva con un diseño natural y relajado. Su color evoca la frescura de la selva maya y es perfecto para un estilo aventurero y cómodo.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 12,
+    "name": "Espíritu del Jaguar",
+    "price": 360,
+    "img": "Espíritu-del-Jaguar.png",
+    "description": "Short con patrón étnico en tonos tierra que representa la fuerza y elegancia del jaguar, símbolo de sabiduría y protección. Ideal para un look bohemio y auténtico.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 13,
+    "name": "Oro Maya",
+    "price": 360,
+    "img": "Oro-Maya.png",
+    "description": "Short con estampado geométrico en tonos dorados inspirado en la cultura maya. Su diseño resalta por su estilo vibrante y su tela suave y ligera, ideal para el verano.",
+    "category": "Hombre",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 14,
+    "name": "Corazón de la Tierra",
+    "price": 280,
+    "img": "Corazón-de-la-Tierra.png",
+    "description": "Playera blanca con diseño colorido que representa la conexión entre la naturaleza y la energía vital. Ideal para quienes buscan expresar su espíritu libre y su amor por el planeta.",
+    "category": "Hombre",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 15,
+    "name": "Sol Ancestral",
+    "price": 280,
+    "img": "Sol-Ancestral.png",
+    "description": "Playera negra con estampado dorado inspirado en símbolos mayas del sol. Su diseño refleja poder, equilibrio y calidez; perfecta para destacar con un estilo moderno y cultural.",
+    "category": "Hombre",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 16,
+    "name": "Guardián del Bosque",
+    "price": 280,
+    "img": "Guardián-del-Bosque.png",
+    "description": "Playera beige con diseño artístico que fusiona la figura humana con elementos naturales. Una prenda que transmite armonía y respeto por la naturaleza.",
+    "category": "Hombre",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 17,
+    "name": "Raíces Sagradas",
+    "price": 280,
+    "img": "Raíces-Sagradas.png",
+    "description": "Playera clara con estampado geométrico y tonos terrosos. Su diseño simboliza la conexión con nuestras raíces y tradiciones. Ideal para un look relajado y con identidad.",
+    "category": "Hombre",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 18,
+    "name": "Constelación Maya",
+    "price": 280,
+    "img": "Constelación-Maya.png",
+    "description": "Playera azul oscuro con diseño que evoca el cielo nocturno y las estrellas mayas. Un estilo místico y contemporáneo que resalta en cualquier ocasión.",
+    "category": "Hombre",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 19,
+    "name": "Primavera oscura",
+    "price": 390,
+    "img": "Primavera-oscura.png",
+    "description": "Sudadera negra con diseño floral en tonos violetas y dorados. Representa la dualidad entre la noche y el florecimiento, perfecta para un look elegante con un toque natural.",
+    "category": "Mujer",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 20,
+    "name": "Cálida ofrenda",
+    "price": 390,
+    "img": "Cálida-ofrenda.png",
+    "description": "Playera negra con flores coloridas que evocan la tradición mexicana del Día de Muertos. Un homenaje vibrante a la vida, la memoria y la belleza cultural.",
+    "category": "Mujer",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 21,
+    "name": "México Lindo",
+    "price": 390,
+    "img": "México-Lindo.png",
+    "description": "Sudadera celeste con estampado del mapa de México rodeado de motivos florales. Ideal para quienes llevan su amor por el país con orgullo y estilo.",
+    "category": "Mujer",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 22,
+    "name": "Primavera clara",
+    "price": 390,
+    "img": "Primavera-clara.png",
+    "description": "Sudadera blanca con flores en tonos lilas y dorados. Transmite frescura, armonía y renovación, perfecta para días soleados o momentos de calma.",
+    "category": "Mujer",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 23,
+    "name": "Cempasuéter",
+    "price": 390,
+    "img": "Cempasuéter.png",
+    "description": "Sudadera color durazno con estampado floral en tonos cálidos. Inspirada en las flores del campo mexicano, su diseño alegre aporta energía y optimismo al día.",
+    "category": "Mujer",
+    "subcategory": "Suéteres"
+  },
+  {
+    "id": 24,
+    "name": "Calaveras",
+    "price": 490,
+    "img": "Calaveras.png",
+    "description": "Inspirado en las tradiciones del Día de Muertos, este pantalón celebra la vida con estampados vibrantes que evocan el color del maíz y la alegría de las ofrendas. Su tela fresca y suave abraza la piel, ideal para quienes llevan la cultura mexicana con orgullo.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 25,
+    "name": "Papel Picado",
+    "price": 490,
+    "img": "Papel-Picado.png",
+    "description": "Los colores y formas del papel picado cobran vida en esta prenda ligera y fluida. Perfecta para quienes aman el movimiento y la libertad. Cada paso crea un vaivén de tonalidades que recuerdan las fiestas y la brisa de los pueblos.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 26,
+    "name": "Charro Negro",
+    "price": 490,
+    "img": "Charro-Negro.png",
+    "description": "Una fusión entre el porte tradicional y el estilo contemporáneo. Con líneas elegantes y corte moderno, este pantalón evoca la fuerza y elegancia del charro mexicano, reinventado para la ciudad. Versátil y sofisticado.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 27,
+    "name": "Flores bordadas",
+    "price": 490,
+    "img": "Flores-bordadas.png",
+    "description": "Como un jardín en movimiento, este pantalón destaca por su estampado floral lleno de energía. Cada flor representa la conexión con la tierra y la alegría de lo artesanal. Ideal para quienes buscan vestir con color, autenticidad y un toque bohemio.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 28,
+    "name": "Piñatas",
+    "price": 490,
+    "img": "Piñatas.png",
+    "description": "La flor de cempasúchil inspira esta pieza llena de luz y vida. Confeccionada en tela ligera, su diseño multicolor simboliza la dualidad entre tradición y modernidad. Perfecta para brillar en cualquier ocasión con el espíritu de Kooton Calli.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 29,
+    "name": "Luz del Mayab",
+    "price": 280,
+    "img": "Luz-del-Mayab.png",
+    "description": "Blusa beige con detalles geométricos en colores azul cielo, azul marino y terracota, manga a 3/4. Inspirado en murales mayas.",
+    "category": "Mujer",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 30,
+    "name": "Flor de copal",
+    "price": 280,
+    "img": "Flor-de-copal.png",
+    "description": "Una prenda que refleja la frescura del mar y la serenidad de la costa mexicana. Su bordado geométrico recuerda las olas del Pacífico y la energía del sol sobre la arena. Ligera, cómoda y elegante: perfecta para un look casual con alma artesanal.",
+    "category": "Mujer",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 31,
+    "name": "Río del Mictlán",
+    "price": 280,
+    "img": "Río-del-Mictlán2.png",
+    "description": "Inspirada en los tonos profundos del agua y los misterios del inframundo mexica, esta playera mezcla tradición y modernidad. Su diseño fluido simboliza el tránsito y la renovación, ideal para quienes buscan vestir con significado y estilo propio.",
+    "category": "Mujer",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 32,
+    "name": "Sol y Luna",
+    "price": 280,
+    "img": "Sol-y-Luna.png",
+    "description": "Dualidad y armonía en una sola prenda. Los tonos cálidos y fríos se entrelazan para representar el equilibrio entre la energía solar y la calma lunar. Perfecta para quienes celebran la belleza de los contrastes y la fuerza de lo natural.",
+    "category": "Mujer",
+    "subcategory": "Playeras"
+  },
+  {
+    "id": 33,
+    "name": "Hoja del Mayab",
+    "price": 420,
+    "img": "Hoja-del-Mayab.png",
+    "description": "Inspirada en la naturaleza del sur de México, esta falda combina tonos verdes y azules que recuerdan la selva y el agua. Su diseño fresco y ligero la convierte en una pieza ideal para días soleados o escapadas naturales.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 34,
+    "name": "Agua Clara",
+    "price": 420,
+    "img": "Agua-Clara.png",
+    "description": "Con un estampado geométrico en tonos suaves, esta falda refleja la calma de los cenotes y la pureza del agua cristalina. Perfecta para un look relajado pero elegante, con un toque artesanal que distingue a Kooton Calli.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  },
+  {
+    "id": 35,
+    "name": "Flor del Valle",
+    "price": 420,
+    "img": "Flor-del-Valle.png",
+    "description": "Colorida y alegre, esta falda bordada a mano rinde homenaje a las flores que adornan los campos de México. Su diseño femenino y artesanal resalta la belleza natural de quien la usa. Ideal para combinar con blusas lisas y accesorios de mimbre o palma.",
+    "category": "Mujer",
+    "subcategory": "Parte inferior"
+  }
 ]

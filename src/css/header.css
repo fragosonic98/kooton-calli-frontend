@@ -10,6 +10,13 @@
     }
 }
 
+/* Contenido del header (logo + menú) con ancho máximo; el fondo sigue a todo el ancho */
+.header .navbar > .container-fluid {
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /*boton persona*/
 .login-button,
 .cart-button {

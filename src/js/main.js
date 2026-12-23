@@ -21,6 +21,7 @@ import '../css/main.css';  // main styles
 import '../css/productList.css'; // productList styles
 import '../css/shoppingCart.css'; // shoppingCart styles
 import '../css/womenCategory.css';//womeCategory styles
+import '../css/featuredCarousel.css'; // featured products carousel (layout + arrows)
 import '../css/product.css'; //product styles
 
 // global variables
@@ -28,3 +29,6 @@ import '../css/global_variables.css';
 
 // js import
 import './components.js';
+
+// Analytics (Hotjar)
+import './hotjar.js';

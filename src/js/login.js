@@ -1,10 +1,8 @@
 console.log('login.js cargado correctamente');
 
-// Cambiar a endpoint de login si existe, o usar GET para obtener usuarios
-const endPointUsers = 'https://kooton-calli.duckdns.org/api/v1/users';
+import { API_BASE_URL } from './config.js';
 
-// OPCIÓN A: Si tienes un endpoint de login en tu backend
-// const endPointLogin = 'https://kooton-calli.duckdns.org/api/v1/auth/login';
+const endPointLogin = `${API_BASE_URL}/auth/login`;
 
 export function validateEmail(email) {
     const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
@@ -68,24 +66,18 @@ async function handleLoginSubmit(e) {
     }
 
     try {
-        // CAMBIO: Usar GET en lugar de POST
-        const response = await fetch(endPointUsers, {
-            method: 'GET',
-            headers: {'Content-Type': 'application/json'}
+        const response = await fetch(endPointLogin, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ email, password })
         });
 
-        if (!response.ok) {
+        if (response.status !== 401 && !response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
 
-        const users = await response.json();
-        console.log('Usuarios obtenidos:', users);
-
-        // Buscar usuario que coincida con email y password
-        const userValidated = users.find(user => 
-            user.email === email && user.password === password
-        );
-
+        const userValidated = response.ok ? await response.json() : null;
+        
         if (userValidated) {
             alert(`Bienvenido, ${userValidated.name}`);
             localStorage.setItem('loggedUser', JSON.stringify(userValidated));

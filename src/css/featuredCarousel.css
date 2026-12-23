@@ -1,0 +1,58 @@
+/* Carrusel de productos destacados (páginas de categoría)
+   Solo layout y flechas; el estilo de las tarjetas no se modifica. */
+
+/* 5 tarjetas por slide en escritorio */
+@media (min-width: 992px) {
+    .col-lg-5col {
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+}
+
+/* Escritorio: carrusel a lo ancho con espacio a los lados para las flechas */
+@media (min-width: 768px) {
+    #productsCarouselDesktop {
+        padding: 0 80px;
+    }
+
+    #productsCarouselDesktop .carousel-control-prev,
+    #productsCarouselDesktop .carousel-control-next {
+        width: 50px;
+        opacity: 1;
+    }
+
+    #productsCarouselDesktop .carousel-control-prev {
+        left: 15px;
+    }
+
+    #productsCarouselDesktop .carousel-control-next {
+        right: 15px;
+    }
+
+    /* Círculo de 50x50 con flecha del color del precio (--primary-buttton-color-salmon: #D3AF6C) */
+    #productsCarouselDesktop .carousel-control-prev-icon,
+    #productsCarouselDesktop .carousel-control-next-icon {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        border-radius: 50%;
+        background-color: transparent;
+        background-size: 100% 100%;
+        background-repeat: no-repeat;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+        transition: transform 0.2s ease;
+    }
+
+    #productsCarouselDesktop .carousel-control-prev:hover .carousel-control-prev-icon,
+    #productsCarouselDesktop .carousel-control-next:hover .carousel-control-next-icon {
+        transform: scale(1.08);
+    }
+
+    #productsCarouselDesktop .carousel-control-prev-icon {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23f8f8f8'/%3E%3Cpath d='M28 16 L19 25 L28 34' fill='none' stroke='%23D3AF6C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    #productsCarouselDesktop .carousel-control-next-icon {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23f8f8f8'/%3E%3Cpath d='M22 16 L31 25 L22 34' fill='none' stroke='%23D3AF6C' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+}

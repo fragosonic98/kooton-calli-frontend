@@ -32,8 +32,8 @@ img[src] {
     min-height: 1px;
 }
 
-/* Estilos para cuando la imagen falla */
-img:before {
+/* Estilos para cuando la imagen falla (solo dentro de tarjetas; .card ya es position: relative) */
+.card img::before {
     content: " ";
     display: block;
     position: absolute;
@@ -45,7 +45,7 @@ img:before {
     border: 1px solid #dee2e6;
 }
 
-img:after {
+.card img::after {
     content: "Imagen no disponible";
     display: block;
     position: absolute;

@@ -1,5 +1,6 @@
-const endPointInventory = 'https://kooton-calli.duckdns.org/api/v1/inventories';
-const endPointProducts = 'https://kooton-calli.duckdns.org/api/v1/products';
+// La URL de la API viene de config.js (.env.development en local, variable VITE_API_URL en Netlify)
+import { PRODUCTS_ENDPOINT as endPointProducts, INVENTORY_ENDPOINT as endPointInventory } from './config.js';
+
 
 // Global variable to store the combined data
 let allInventoryData = [];

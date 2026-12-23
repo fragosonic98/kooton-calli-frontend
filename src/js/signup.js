@@ -1,5 +1,7 @@
 console.log('signup.js cargado correctamente');
-const endPointUser = 'https://kooton-calli.duckdns.org/api/v1/users';
+import { API_BASE_URL } from './config.js';
+
+const endPointUser = `${API_BASE_URL}/users`;
 
 async function fetchSingUp() {
 
@@ -71,14 +73,14 @@ async function fetchSingUp() {
         console.log(data);
 
         if (response.ok) {
-            alert('✅ Usuario registrado exitosamente');
+            alert('Usuario registrado exitosamente');
             document.getElementById('form-signup').reset();
         } else {
-            alert("❌ Error al registrar usuario: " + (data.message || response.status));
+            alert("Error al registrar usuario: " + (data.message || response.status));
         }
     } catch (error) {
         console.error('Error de conexión:', error);
-        alert('❌ Error de conexión con el servidor. Por favor intenta de nuevo.');
+        alert('Error de conexión con el servidor. Por favor intenta de nuevo.');
     }
 }
 
@@ -137,18 +139,18 @@ function isOnSignupPage() {
 
 function initializeSignupForm() {
     if (!isOnSignupPage()) {
-        console.log('ℹ️ No estamos en página de signup, omitiendo inicialización');
+        console.log('ℹ No estamos en página de signup, omitiendo inicialización');
         return;
     }
     
     const form = document.getElementById('form-signup');
     if (form){
-        console.log('✅ Formulario de signup encontrado! Inicializando...');
+        console.log('Formulario de signup encontrado! Inicializando...');
         form.removeEventListener('submit', handleFormSubmit);
         form.addEventListener('submit', handleFormSubmit);
-        console.log('✅ Event listener agregado al formulario de signup');
+        console.log('Event listener agregado al formulario de signup');
     } else {
-        console.log("⏳ Formulario no encontrado en la página, reintentando");
+        console.log("Formulario no encontrado en la página, reintentando");
         setTimeout(initializeSignupForm, 500);
     }
 }
