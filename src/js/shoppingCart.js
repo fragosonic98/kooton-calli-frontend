@@ -1,3 +1,5 @@
+import { notifyCartUpdated } from './cartBadge.js';
+
 document.addEventListener('DOMContentLoaded', () => {
     const cartContainer = document.getElementById('cart-items-container');
     const subtotalPriceEl = document.getElementById('subtotal-price');
@@ -90,6 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Save the modified cart and re-render everything
         localStorage.setItem('cart', JSON.stringify(cart));
+        notifyCartUpdated();
         renderCart();
     });
     

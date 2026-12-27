@@ -1,4 +1,5 @@
 import ItemsController from './itemsController.js';
+import { notifyCartUpdated } from './cartBadge.js';
 
 
 // Function to handle adding items to the cart
@@ -41,6 +42,7 @@ function handleAddToCart(product) {
 
         // Save the updated cart back to localStorage
         localStorage.setItem('cart', JSON.stringify(cart));
+        notifyCartUpdated();
 
         // Optional: Give user feedback
         alert(`${product.name} (Talla: ${selectedSize}) ha sido añadido a tu carrito.`);

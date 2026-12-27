@@ -1,4 +1,6 @@
 // src/js/components.js
+import { updateCartBadge } from './cartBadge.js';
+
 async function loadComponent(containerId, fileName) {
   const containerElement = document.getElementById(containerId);
   if (!containerElement) return;
@@ -58,6 +60,7 @@ async function loadComponent(containerId, fileName) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  loadComponent('header', 'header.html');
+  // El header se inserta de forma asíncrona: el contador se pinta al terminar
+  loadComponent('header', 'header.html').then(updateCartBadge);
   loadComponent('footer', 'footer.html');
 });

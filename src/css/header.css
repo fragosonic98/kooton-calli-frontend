@@ -74,6 +74,34 @@
     width: auto;
 }
 
+/* Contador del carrito */
+.cart-link {
+    position: relative;
+    display: inline-block;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -10px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 10px;
+    background-color: var(--primary-buttton-color-salmon);
+    color: var(--color-dark-green);
+    font-family: var(--font-text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+    pointer-events: none;
+}
+
+.cart-badge[hidden] {
+    display: none;
+}
+
 .cart-logo,
 .user-logo {
     width: 2rem;

@@ -32,7 +32,10 @@
                         </div>
                     </div>
                     <div class="icon-group">
-                        <a href="html/shoppingCart.html"><img src="img/icon/cart.png" alt="Carrito de compras" class="cart-logo"></a>
+                        <a href="html/shoppingCart.html" class="cart-link" aria-label="Carrito de compras">
+                            <img src="img/icon/cart.png" alt="Carrito de compras" class="cart-logo">
+                            <span id="cart-count" class="cart-badge" aria-live="polite" hidden>0</span>
+                        </a>
                         <a href="html/login.html"><img src="img/icon/user.png" alt="Ingresar usuario" class="user-logo"></a>
                 
                         <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
