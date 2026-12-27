@@ -2,6 +2,13 @@
 export const API_BASE_URL =
     import.meta.env.VITE_API_URL || 'https://kooton-calli.duckdns.org/api/v1';
 
+// Cloudinary (subida de imagenes desde el inventario). No son secretos:
+// el preset es "unsigned" y solo permite subir a la carpeta kooton-calli.
+export const CLOUDINARY_CLOUD_NAME =
+    import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'qhgrhfdo';
+export const CLOUDINARY_UPLOAD_PRESET =
+    import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || 'kooton_calli_unsigned';
+
 export const PRODUCTS_ENDPOINT = `${API_BASE_URL}/products`;
 export const INVENTORY_ENDPOINT = `${API_BASE_URL}/inventories`;
 

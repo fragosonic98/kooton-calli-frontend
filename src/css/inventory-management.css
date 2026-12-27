@@ -85,3 +85,40 @@
 .btn-delete-inventory:hover{
     background-color: #d54a58;
 }
+
+/* Zona para arrastrar o elegir la imagen del producto (sube a Cloudinary) */
+.img-dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  border: 2px dashed #9aa5b1;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  color: #495057;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.img-dropzone:hover,
+.img-dropzone:focus-visible,
+.img-dropzone.is-dragover {
+  border-color: #0a58ca;
+  background-color: #e7f1ff;
+  outline: none;
+}
+.img-dropzone.is-uploading {
+  cursor: progress;
+  opacity: 0.7;
+}
+.img-dropzone__status:empty {
+  display: none;
+}
+.img-dropzone__status.is-error {
+  color: #bb2d3b;
+}
+.img-dropzone__status.is-ok {
+  color: #198754;
+}

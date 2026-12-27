@@ -8,6 +8,20 @@
         // Dev: '/', Build/Preview: '/kooton-calli/'
         document.getElementById('__base')?.setAttribute('href', import.meta.env.BASE_URL);
     </script>
+    <!-- Guardia: corre antes de pintar la pagina. Sin sesion de Admin vigente, redirige al login. -->
+    <script>
+        (function () {
+            try {
+                var s = JSON.parse(localStorage.getItem('loggedUser') || 'null');
+                if (!s || s.role !== 'Admin' || !s.token || !s.expiresAt || Date.now() >= s.expiresAt) {
+                    localStorage.removeItem('loggedUser');
+                    window.location.replace('/html/login.html');
+                }
+            } catch (e) {
+                window.location.replace('/html/login.html');
+            }
+        })();
+    </script>
     <title>Gestion de Inventario</title>
 
     </head>
@@ -27,6 +41,9 @@
             <div class="container-inventory-btn-agregar">
                 <button class="btn btn-add-management" data-bs-toggle="modal" data-bs-target="#addModal">
                     Agregar Producto y Stock
+                </button>
+                <button type="button" class="btn btn-outline-secondary ms-2" id="logoutButton">
+                    Cerrar sesión
                 </button>
             </div>
 
@@ -61,12 +78,44 @@
                     <div class="modal-body">
                         <form id="editForm">
                             <input type="hidden" id="editId">
-                            
-                            <h6 class="text-primary">Inventario</h6>
+                            <input type="hidden" id="editProductId">
+
+                            <h6 class="text-primary">Producto</h6>
+                            <div class="form-text mb-2">Estos datos se aplican a todas las tallas del producto.</div>
                             <div class="mb-3">
-                                <label for="editProductId" class="form-label">Product ID</label>
-                                <input type="number" class="form-control" id="editProductId" required>
+                                <label for="editName" class="form-label">Nombre</label>
+                                <input type="text" class="form-control" id="editName" required>
                             </div>
+                            <div class="mb-3">
+                                <label for="editDescription" class="form-label">Descripción</label>
+                                <textarea class="form-control" id="editDescription" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="editImgUrl" class="form-label">URL de Imagen</label>
+                                <input type="text" class="form-control js-img-url" id="editImgUrl" data-preview="editImgPreview"
+                                       placeholder="/img/products-images/mi-producto.jpg" required>
+                                <div class="form-text">Ruta desde <code>/img/...</code> con extensión (.jpg, .png, .webp) o un enlace https directo a la imagen.</div>
+                                <div class="img-dropzone js-dropzone mt-2" data-target="editImgUrl" tabindex="0" role="button"
+                                     aria-label="Cambiar imagen: arrastra un archivo o presiona Enter para elegirlo">
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                                    <span class="img-dropzone__text">Arrastra una imagen nueva o haz clic para elegirla (JPG, PNG o WEBP, máx. 2 MB)</span>
+                                    <span class="img-dropzone__status" aria-live="polite"></span>
+                                </div>
+                                <img id="editImgPreview" class="img-thumbnail mt-2 d-none" alt="Vista previa" style="max-height: 120px;">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="editCategory" class="form-label">Categoría</label>
+                                    <select class="form-select js-category" id="editCategory" required></select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="editSubcategory" class="form-label">Subcategoría</label>
+                                    <select class="form-select js-subcategory" id="editSubcategory" required></select>
+                                </div>
+                            </div>
+
+                            <hr>
+                            <h6 class="text-primary">Inventario (esta talla)</h6>
                             <div class="mb-3">
                                 <label for="editPrice" class="form-label">Precio</label>
                                 <input type="number" step="0.01" class="form-control" id="editPrice" required>
@@ -83,21 +132,6 @@
                                 <label for="editBarcode" class="form-label">Código de Barras (Barcode)</label>
                                 <input type="text" class="form-control" id="editBarcode">
                             </div>
-
-                            <hr>
-                            <h6 class="text-muted">Producto (solo vista)</h6>
-                            
-                            <div class="mb-3">
-                                <label for="editName" class="form-label">Nombre</label>
-                                <input type="text" class="form-control" id="editName" readonly>
-                            </div>
-                            <div class="mb-3">
-                                <label for="editDescription" class="form-label">Descripción</label>
-                                <textarea class="form-control" id="editDescription" readonly></textarea>
-                            </div>
-
-                            <input type="hidden" id="editCategory">
-                            <input type="hidden" id="editSubcategory">
                         </form>
                     </div>
                     <div class="modal-footer">
@@ -127,17 +161,26 @@
                                 <textarea class="form-control" id="addDescription" required></textarea>
                             </div>
                             <div class="mb-3">
-                                <label for="addImgUrl" class="form-label">URL de Imagen (imgUrl)</label>
-                                <input type="text" class="form-control" id="addImgUrl" placeholder="ejemplo.jpg" required>
+                                <label for="addImgUrl" class="form-label">URL de Imagen</label>
+                                <input type="text" class="form-control js-img-url" id="addImgUrl" data-preview="addImgPreview"
+                                       placeholder="/img/products-images/mi-producto.jpg" required>
+                                <div class="form-text">Ruta desde <code>/img/...</code> con extensión (.jpg, .png, .webp) o un enlace https directo a la imagen.</div>
+                                <div class="img-dropzone js-dropzone mt-2" data-target="addImgUrl" tabindex="0" role="button"
+                                     aria-label="Subir imagen: arrastra un archivo o presiona Enter para elegirlo">
+                                    <input type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                                    <span class="img-dropzone__text">Arrastra una imagen aquí o haz clic para elegirla (JPG, PNG o WEBP, máx. 2 MB)</span>
+                                    <span class="img-dropzone__status" aria-live="polite"></span>
+                                </div>
+                                <img id="addImgPreview" class="img-thumbnail mt-2 d-none" alt="Vista previa" style="max-height: 120px;">
                             </div>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label for="addCategory" class="form-label">Categoría</label>
-                                    <input type="text" class="form-control" id="addCategory" required>
+                                    <select class="form-select js-category" id="addCategory" required></select>
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label for="addSubcategory" class="form-label">Subcategoría</label>
-                                    <input type="text" class="form-control" id="addSubcategory" required>
+                                    <select class="form-select js-subcategory" id="addSubcategory" required></select>
                                 </div>
                             </div>
                             

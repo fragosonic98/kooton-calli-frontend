@@ -82,11 +82,12 @@ async function handleLoginSubmit(e) {
             alert(`Bienvenido, ${userValidated.name}`);
             localStorage.setItem('loggedUser', JSON.stringify(userValidated));
 
-            // Redirigir según rol
-            if (userValidated.idRole === 1) {
+            // Redirigir según el nombre del rol que devuelve el backend
+            // (no depende de que los ids sean 1 y 2)
+            if (userValidated.role === 'Admin') {
                 window.location.href = '/html/inventory-management.html';
-            } else if (userValidated.idRole === 2) {
-                window.location.href = 'index.html';
+            } else if (userValidated.role === 'Customer') {
+                window.location.href = '/index.html';
             } else {
                 alert('Rol desconocido, contacta al administrador');
             }
