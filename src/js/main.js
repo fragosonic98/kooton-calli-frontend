@@ -30,5 +30,5 @@ import '../css/global_variables.css';
 // js import
 import './components.js';
 
-// Analytics (Hotjar)
-import './hotjar.js';
+// Analytics (Contentsquare)
+import './contentsquare.js';
