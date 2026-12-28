@@ -25,39 +25,44 @@
 		<!-- Formulario con Bootstrap-->
 		<div class="card-form-login mx-auto my-5 p-4">
                 <div class="signup-form my-4">
-                    <form id="form-signup">
+                    <form id="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" novalidate>
+                        <input type="hidden" name="form-name" value="contact">
+                        <p class="d-none" aria-hidden="true">
+                            <label>No llenar este campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+                        </p>
                         <div class="mb-3">
                             <div class="row">
                                 <div class="col">
                                     <label class="form-label" for="input--name">Nombre completo</label>
-                                    <input type="text" class="form-control" placeholder="Juan Pérez" aria-label="First name" id="input--name" title="Coloca tu nombre y apellido(s)" required>
+                                    <input type="text" class="form-control" placeholder="Juan Pérez" aria-label="Nombre completo" id="input--name" name="nombre" autocomplete="name" title="Coloca tu nombre y apellido(s)" required>
                                 </div>
                             </div>
                         </div>
 				<div class="mb-3">
                             <label for="input--email" class="form-label">Correo Electrónico</label>
                             <input type="email" class="form-control" placeholder="juanperez@email.com" id="input--email"
-                                aria-describedby="emailHelp" title="Coloca un correo válido poder contactarte" name="name" required>
+                                aria-describedby="emailHelp" title="Coloca un correo válido para poder contactarte" name="email" autocomplete="email" required>
                         </div>
                         <div class="mb-3">
                             <label for="input--phone" class="form-label">Número de Teléfono</label>
-                            <input type="phone" class="form-control" placeholder="5512345678" id="input--phone"
+                            <input type="tel" class="form-control" placeholder="5512345678" id="input--phone" name="telefono" autocomplete="tel"
                                 aria-describedby="PhoneHelp" title="Solo números y guiones" required>
                         </div>
 				<div class="row">
                                 <div class="col">
-                                    <label class="form-label" for="">Asunto</label>
-                                    <input type="text" class="form-control" placeholder="Ej. Saludos" aria-label="First name" id="input--message">
+                                    <label class="form-label" for="input--subject">Asunto</label>
+                                    <input type="text" class="form-control" placeholder="Ej. Saludos" id="input--subject" name="asunto">
                                 </div>
                         </div>
 				<label class="mt-3" for="floatingTextarea">Comentarios</label>
                         <div class="row form-floating">
 				  <div>
-					<textarea class="form-control" placeholder="¡Déjanos saber tu opinión!" id="floatingTextarea"></textarea>
+					<textarea class="form-control" placeholder="¡Déjanos saber tu opinión!" id="floatingTextarea" name="comentarios" rows="4"></textarea>
 				  </div>
                         </div>
 				<div class="text-center mt-3">
                         	<button type="submit" class="btn-register">Enviar</button>
+                        <p id="contact-status" class="mt-3 mb-0" role="status" aria-live="polite"></p>
 				</div>
                     </form>
         
