@@ -124,3 +124,41 @@
     width: auto;
 }
 
+/* Móvil y tablet: logo, carrito, usuario y menú en una sola fila */
+@media (max-width: 991px) {
+    .header .navbar > .container-fluid {
+        flex-wrap: nowrap;
+        gap: 0.75rem;
+    }
+
+    .company-logo {
+        height: 40px;
+    }
+
+    .icon-group {
+        gap: 1rem;
+        flex-shrink: 0;
+    }
+
+    .cart-logo,
+    .user-logo {
+        width: 1.6rem;
+    }
+
+    .navbar-toggler {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+/* Pantallas muy angostas */
+@media (max-width: 360px) {
+    .company-logo {
+        height: 34px;
+    }
+
+    .icon-group {
+        gap: 0.75rem;
+    }
+}
+

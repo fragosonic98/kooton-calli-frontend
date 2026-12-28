@@ -1,4 +1,5 @@
-import { PRODUCTS_ENDPOINT, INVENTORY_ENDPOINT, resolveImageUrl } from './config.js';
+import { resolveImageUrl } from './config.js';
+import { loadCatalog } from './catalog.js';
 
 export default class ItemsController {
     constructor() {
@@ -28,46 +29,25 @@ export default class ItemsController {
     }
 
     /**
-     * Fetches from BOTH endpoints and combines the data.
+     * Loads the catalog (backend first, /data/items.json as fallback)
+     * so ids match the ones used in the "Ver Producto" links.
      */
     async loadInitialItems() {
-        
         try {
-            // 1. Fetch both data sources
-            const [productResponse, inventoryResponse] = await Promise.all([
-                fetch(PRODUCTS_ENDPOINT),
-                fetch(INVENTORY_ENDPOINT)
-            ]);
-            
-            const products = await productResponse.json();
-            const inventories = await inventoryResponse.json();
-
-            // 2. Create a price map (using 'idProduct' and 'productPrice')
-            const priceMap = new Map();
-            inventories.forEach(inv => {
-                // Set price based on idProduct
-                priceMap.set(inv.idProduct, inv.productPrice);
-            });
-
-            // 3. Combine products with their prices
-            products.forEach(item => {
-                // Get price from the map using the product's ID ('id')
-                const price = priceMap.get(item.id) || 0; 
-                
-                // Add the combined item using correct API names
+            const catalog = await loadCatalog();
+            catalog.forEach(item => {
                 this.addItem(
                     item.id,
                     item.name,
-                    price,       // <-- The price from inventory
+                    item.price,
                     item.imgUrl,
                     item.description,
                     item.category,
                     item.subcategory
                 );
             });
-
         } catch (error) {
-            console.error('Error al cargar y combinar los productos/inventario:', error);
+            console.error('Error al cargar el catálogo:', error);
         }
     }
 }

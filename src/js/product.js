@@ -51,6 +51,19 @@ function handleAddToCart(product) {
 }
 
 
+// Replace the template placeholders when the product can't be loaded
+function showProductNotFound() {
+    document.querySelector('.product-title-header').textContent = 'Producto no disponible';
+    const container = document.querySelector('.product-container');
+    if (container) {
+        container.innerHTML = `
+            <div class="text-center py-5">
+                <p class="mb-4">No pudimos cargar este producto. Intenta de nuevo o regresa al catálogo.</p>
+                <a href="/html/productList.html" class="btn btn-dark">Ver productos</a>
+            </div>`;
+    }
+}
+
 // Main function to initialize the app
 async function initializeApp() {
     const itemsController = new ItemsController();
@@ -78,6 +91,7 @@ async function initializeApp() {
 
         } else {
             console.error(`Error: No se encontró el producto con ID ${productId}.`);
+            showProductNotFound();
         }
     } else {
         console.error('Error: ID de producto no especificado en la URL.');

@@ -94,9 +94,11 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* Al pasar el cursor, la tarjeta gira */
-.card-container:hover .card {
-    transform: rotateY(180deg);
+/* Al pasar el cursor, la tarjeta gira (solo con mouse; en táctil se usa clic, ver aboutUsCards.js) */
+@media (hover: hover) and (pointer: fine) {
+    .card-container:hover .card {
+        transform: rotateY(180deg);
+    }
 }
 
 /* Clase para voltear en móviles/tablets */
@@ -204,4 +206,65 @@
     height: auto;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* El contenido de la cara trasera no se corta arriba cuando es más alto que la tarjeta:
+   se alinea al inicio y los márgenes automáticos lo centran cuando sí cabe. */
+.card-back {
+    justify-content: flex-start;
+}
+
+.card-back > :first-child {
+    margin-top: auto;
+}
+
+.card-back > :last-child {
+    margin-bottom: auto;
+}
+
+/* Tarjetas angostas (< 290px de ancho): texto 25% más chico (16px -> 12px)
+   y el título en proporción. Va al final para ganar a las reglas anteriores. */
+.card-container {
+    container-type: inline-size;
+}
+
+@container (max-width: 289.98px) {
+    .card-back {
+        padding: 12px;
+    }
+
+    .card-back h3 {
+        font-size: 15px;
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+
+    .card-back p {
+        font-size: 12px;
+        line-height: 1.35;
+        margin-bottom: 10px;
+    }
+
+    .card-back .btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+/* productList.css define `.card:hover { transform: translateY(-5px) }` para todo el sitio.
+   En las tarjetas del equipo eso anularía el giro (en táctil el :hover queda pegado tras el toque). */
+.team-members .card:hover {
+    transform: none;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .team-members .card-container:hover .card {
+        transform: rotateY(180deg);
+    }
+}
+
+.team-members .card.flipped,
+.team-members .card.flipped:hover {
+    transform: rotateY(180deg);
 }
