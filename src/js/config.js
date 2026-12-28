@@ -1,6 +1,10 @@
 // URL base de la API. Se define en .env.development (local) o en Netlify (producción).
 export const API_BASE_URL =
-    import.meta.env.VITE_API_URL || 'https://kooton-calli.duckdns.org/api/v1';
+    (import.meta.env.VITE_API_URL || 'http://localhost:8080/api/v1').replace(/\/+$/, '');
+
+if (import.meta.env.PROD && !import.meta.env.VITE_API_URL) {
+    console.error('Falta VITE_API_URL en Netlify (Site configuration > Environment variables). El sitio no podrá conectarse al backend.');
+}
 
 // Cloudinary (subida de imagenes desde el inventario). No son secretos:
 // el preset es "unsigned" y solo permite subir a la carpeta kooton-calli.

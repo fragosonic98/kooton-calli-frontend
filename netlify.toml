@@ -1,3 +1,13 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  # Vite 7 requiere Node 20.19+ o 22.12+
+  NODE_VERSION = "22"
+
+# Las imagenes y assets con hash se pueden guardar en cache por mucho tiempo
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
