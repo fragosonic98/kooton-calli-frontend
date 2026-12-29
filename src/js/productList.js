@@ -3,7 +3,27 @@
  * Manages fetching products and inventory, combining them, and setting up filters.
  */
 
-import { PRODUCTS_ENDPOINT, INVENTORY_ENDPOINT, resolveImageUrl } from './config.js';
+import { loadCatalog } from './catalog.js';
+
+/** "Mujeres", "mujer." -> "Mujer"; "Hombres" -> "Hombre". Otros valores (Unisex) quedan igual. */
+function normalizeCategory(value) {
+    const s = String(value || '').trim();
+    if (/^mujer(es)?\.?$/i.test(s)) return 'Mujer';
+    if (/^hombre(s)?\.?$/i.test(s)) return 'Hombre';
+    return s;
+}
+
+/**
+ * Agrupa cualquier subcategoría en las 3 del sitio: Playeras, Suéteres y Parte inferior.
+ * Tolera datos viejos del backend (Camisas, Sudaderas, Pantalón, Falda, Short...).
+ */
+function normalizeSubcategory(value) {
+    const s = String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    if (/playera|camisa|blusa|\btop\b/.test(s)) return 'Playeras';
+    if (/sueter|sudadera|chamarra|hoodie/.test(s)) return 'Suéteres';
+    if (/pantalon|falda|short|vestido|pants|parte inferior/.test(s)) return 'Parte inferior';
+    return String(value || '').trim();
+}
 
 // Global variable to store all combined products once loaded from the API.
 let allProducts = [];
@@ -27,53 +47,24 @@ document.addEventListener('DOMContentLoaded', () => {
  * @async
  */
 async function loadAndDisplayProducts() {
+    const listContainer = document.getElementById('product-list-container');
+    if (listContainer) {
+        listContainer.innerHTML = '<div class="col-12"><p class="text-center text-muted p-5">Cargando productos...</p></div>';
+    }
 
     try {
-        let combinedProducts;
-
-        try {
-            // 1. Fetch both data sources in parallel
-            const [productResponse, inventoryResponse] = await Promise.all([
-                fetch(PRODUCTS_ENDPOINT),
-                fetch(INVENTORY_ENDPOINT)
-            ]);
-
-            if (!productResponse.ok || !inventoryResponse.ok) {
-                throw new Error('Failed to fetch data from one or more endpoints.');
-            }
-
-            const products = await productResponse.json();
-            const inventories = await inventoryResponse.json();
-
-            // 2. Create a fast lookup map for prices
-            const priceMap = new Map();
-            inventories.forEach(inv => {
-                priceMap.set(inv.idProduct, inv.productPrice);
-            });
-
-            // 3. Combine products with their prices
-            combinedProducts = products.map(product => ({
-                ...product,
-                imgUrl: resolveImageUrl(product.imgUrl),
-                price: priceMap.get(product.id) || 0
-            }));
-        } catch (backendError) {
-            // Fallback: local catalog if the backend is unavailable
-            console.warn('Backend no disponible, usando /data/items.json', backendError);
-            const localResponse = await fetch('/data/items.json');
-            if (!localResponse.ok) throw backendError;
-            const localItems = await localResponse.json();
-            combinedProducts = localItems.map(item => ({
-                ...item,
-                imgUrl: resolveImageUrl(item.img)
-            }));
-        }
-
+        // 1. Catálogo unificado: backend primero y /data/items.json como respaldo
+        //    (mismos ids que usa la página de producto y los carruseles)
+        let combinedProducts = (await loadCatalog()).map(product => ({
+            ...product,
+            category: normalizeCategory(product.category),
+            subcategory: normalizeSubcategory(product.subcategory)
+        }));
         // 4. Apply category/subcategory from the URL (?category=Mujer&subcategory=Faldas,Pantalones)
         const params = new URLSearchParams(window.location.search);
         const category = params.get('category');
         const subcategories = (params.get('subcategory') || '')
-            .split(',').map(s => s.trim()).filter(Boolean);
+            .split(',').map(s => normalizeSubcategory(s.trim())).filter(Boolean);
 
         if (category) {
             combinedProducts = combinedProducts.filter(p => p.category === category || p.category === 'Unisex');
